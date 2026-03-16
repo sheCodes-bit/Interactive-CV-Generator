@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>CV Generator</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="container-fluid main">
+
+<div class="row">
+
+<!-- LEFT FORM -->
+
+<div class="col-md-4 form-section">
+
+<h3>Enter Your Information</h3>
+
+<input type="text" id="name" class="form-control" placeholder="Full Name">
+
+<input type="email" id="email" class="form-control" placeholder="Email">
+
+<input type="text" id="phone" class="form-control" placeholder="Phone">
+
+<input type="text" id="location" class="form-control" placeholder="Location">
+
+<textarea id="summary" class="form-control" placeholder="Professional Summary"></textarea>
+
+<input type="text" id="education" class="form-control" placeholder="Education">
+
+<input type="text" id="experience" class="form-control" placeholder="Experience">
+
+<input type="text" id="skills" class="form-control" placeholder="Skills (comma separated)">
+
+<label>Upload Profile Image</label>
+<input type="file" id="image" class="form-control">
+
+<button onclick="generateCV()" class="btn btn-primary mt-2">
+Generate CV
+</button>
+
+<button onclick="downloadPDF()" class="btn btn-success mt-2">
+Download PDF
+</button>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<div class="col-md-8">
+
+<h3>Select CV Template</h3>
+
+<div class="templates">
+
+<img src="template1.jpeg" class="template-img" onclick="selectTemplate(1)">
+<img src="template2.jpeg" class="template-img" onclick="selectTemplate(2)">
+<img src="template3.jpeg" class="template-img" onclick="selectTemplate(3)">
+<img src="template4.jpeg" class="template-img" onclick="selectTemplate(4)">
+
+</div>
+
+
+<!-- CV PREVIEW -->
+
+<div id="cv">
+
+
+<!-- TEMPLATE 1 -->
+<div id="template1" class="cv-template" style="display:block">
+
+<div class="header">
+
+<img id="profileImage"
+src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+width="100">
+
+<h2 id="pname"></h2>
+
+<p><i class="fa fa-envelope"></i> <span id="pemail"></span></p>
+
+<p><i class="fa fa-phone"></i> <span id="pphone"></span></p>
+
+<p><i class="fa fa-location-dot"></i> <span id="plocation"></span></p>
+
+</div>
+
+<div class="section">
+<h4>Summary</h4>
+<p id="psummary"></p>
+</div>
+
+<div class="section">
+<h4>Education</h4>
+<p id="peducation"></p>
+</div>
+
+<div class="section">
+<h4>Experience</h4>
+<p id="pexperience"></p>
+</div>
+
+<div class="section">
+<h4>Skills</h4>
+<ul id="pskills"></ul>
+</div>
+
+<div class="section">
+
+<h4>Location Map</h4>
+
+<iframe id="map"
+width="100%"
+height="200"
+style="border:0"></iframe>
+
+</div>
+
+</div>
+
+
+<!-- TEMPLATE 2 -->
+
+<div id="template2" class="cv-template" style="display:none">
+
+<div class="cv-container">
+
+<div class="left">
+
+<img id="profileImage2" class="profile2"
+src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+<h3>ABOUT ME</h3>
+<p id="psummary2"></p>
+
+<h3>SKILLS</h3>
+<ul id="pskills2"></ul>
+
+</div>
+
+
+<div class="right">
+
+<h1 id="pname2"></h1>
+
+<h3>EDUCATION</h3>
+<p id="peducation2"></p>
+
+<h3>EXPERIENCE</h3>
+<p id="pexperience2"></p>
+
+<p><i class="fa fa-location-dot"></i> <span id="plocation2"></span></p>
+<p><i class="fa fa-phone"></i> <span id="pphone2"></span></p>
+<p><i class="fa fa-envelope"></i> <span id="pemail2"></span></p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TEMPLATE 3 -->
+
+<div id="template3" class="cv-template" style="display:none">
+
+<div class="t3-header">
+
+<div class="t3-name">
+<h1 id="pname3"></h1>
+</div>
+
+<div class="t3-image">
+
+<img id="profileImage3"
+src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+</div>
+
+</div>
+
+
+<div class="t3-about">
+
+<h3>About Me</h3>
+
+<p id="psummary3"></p>
+
+</div>
+
+
+<div class="t3-main">
+
+<div class="t3-left">
+
+<h3>Skills</h3>
+
+<ul id="pskills3"></ul>
+
+<h3>Education</h3>
+
+<p id="peducation3"></p>
+
+</div>
+
+
+<div class="t3-right">
+
+<h3>Professional Experience</h3>
+
+<p id="pexperience3"></p>
+
+</div>
+
+</div>
+
+
+<div class="t3-contact">
+
+<p><i class="fa fa-phone"></i> <span id="pphone3"></span></p>
+
+<p><i class="fa fa-envelope"></i> <span id="pemail3"></span></p>
+
+<p><i class="fa fa-location-dot"></i> <span id="plocation3"></span></p>
+
+</div>
+
+</div>
+
+
+ <!-- TEMPLATE 4   -->
+
+<div id="template4" class="cv-template" style="display:none">
+
+<div class="t4-header">
+
+<img id="profileImage4" class="t4-img"
+src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+<div class="t4-title">
+
+<h1 id="pname4"></h1>
+
+<p>
+<i class="fa fa-phone"></i> <span id="pphone4"></span> |
+<i class="fa fa-envelope"></i> <span id="pemail4"></span> |
+<i class="fa fa-location-dot"></i> <span id="plocation4"></span>
+</p>
+
+</div>
+
+</div>
+
+
+<div class="t4-main">
+
+<div class="t4-left">
+
+<h3>Profile</h3>
+
+<p id="psummary4"></p>
+
+<h3>Skills</h3>
+
+<ul id="pskills4"></ul>
+
+</div>
+
+
+<div class="t4-right">
+
+<h3>Work Experience</h3>
+
+<p id="pexperience4"></p>
+
+<h3>Education</h3>
+
+<p id="peducation4"></p>
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>  
+
+</div>  
+
+</div>  
+
+</div>  
+
+<script src="script.js"></script>
+
+</body>
+</html>
